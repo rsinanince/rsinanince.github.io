@@ -13,6 +13,7 @@ const PHOTOS = [
   { file: "74", w: 900, h: 1350, title: "", place: "", story: "", tags: ["Mountains", "Golden Hour", "Trees"] },
   { file: "73", w: 900, h: 1352, title: "", place: "", story: "", tags: ["Night Sky", "Milky Way", "Adventure"] },
   { file: "72", w: 900, h: 1350, title: "", place: "", story: "", tags: ["Night Sky", "Milky Way", "Adventure"] },
+  { file: "71", w: 900, h: 1350, title: "", place: "", story: "", tags: ["Trees"] },
   { file: "70", w: 900, h: 1353, title: "", place: "", story: "", tags: ["Night Sky", "Milky Way", "Adventure"] },
   { file: "69", w: 900, h: 600, title: "", place: "", story: "", tags: ["Night Sky", "Milky Way", "Adventure"] },
   { file: "67", w: 900, h: 925, title: "", place: "", story: "", tags: ["Night Sky", "Milky Way", "Adventure"] },
