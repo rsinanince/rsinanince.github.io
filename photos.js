@@ -80,6 +80,5 @@ const PHOTOS = [
   { file: "05", w: 900, h: 600, title: "", place: "", story: "", tags: ["Night Sky", "Star Trails"] },
   { file: "04", w: 900, h: 600, title: "", place: "", story: "", tags: ["Mountains", "Golden Hour"] },
   { file: "03", w: 900, h: 531, title: "", place: "", story: "", tags: ["Mountains", "Golden Hour"] },
-  { file: "02", w: 900, h: 524, title: "", place: "", story: "", tags: ["Sea & Lakes", "Golden Hour"] },
   { file: "01", w: 900, h: 663, title: "", place: "", story: "", tags: ["Mountains", "Sea & Lakes", "Trees"] }
 ];
