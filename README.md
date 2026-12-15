@@ -18,7 +18,8 @@ Basit, tek sayfalık bir fotoğraf sitesi. Sunucu ya da derleme gerektirmez; Git
 2. İkisini de aynı adla (örneğin `75.jpg`) `foto/` ve `foto/thumb/` klasörlerine yükle.
 3. `photos.js` dosyasının başına şu satırı ekle (en yeni fotoğraf en üstte görünür):
 
-   `{ file: "75", w: 900, h: 600, title: "" },`
+   `{ file: "75", w: 900, h: 600, title: "", tags: ["Mountains"] },`
+   (`tags` = hangi filtre başlıkları altında görüneceği; başlık listesi `photos.js` içindeki `CATEGORIES` satırındadır.)
 
    `w` ve `h`, önizlemenin piksel boyutudur.
 

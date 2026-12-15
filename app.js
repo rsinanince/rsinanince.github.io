@@ -9,6 +9,7 @@
   var lbStory = document.getElementById("lb-story");
   var lbInfo = document.getElementById("lb-info");
   var current = 0;
+  var view = PHOTOS.slice(); // photos currently shown (after filtering)
   var infoOn = true;
   try { infoOn = localStorage.getItem("infoOn") !== "0"; } catch (e) {}
 
@@ -26,6 +27,7 @@
   hero.src = "foto/" + HERO + ".jpg";
 
   // Gallery grid (small previews)
+  var buttons = [];
   PHOTOS.forEach(function (p, i) {
     var btn = document.createElement("button");
     btn.type = "button";
@@ -38,15 +40,42 @@
     img.loading = "lazy";
     img.decoding = "async";
     btn.appendChild(img);
-    btn.addEventListener("click", function () { show(i); box.showModal(); });
+    btn.addEventListener("click", function () { show(view.indexOf(p)); box.showModal(); });
     grid.appendChild(btn);
+    buttons.push(btn);
   });
+
+  // Category filter (like a photographer's gallery page)
+  var filterBox = document.getElementById("filters");
+  var used = (typeof CATEGORIES !== "undefined" ? CATEGORIES : []).filter(function (c) {
+    return PHOTOS.some(function (p) { return p.tags && p.tags.indexOf(c) !== -1; });
+  });
+  function applyFilter(cat) {
+    view = PHOTOS.filter(function (p) { return !cat || (p.tags && p.tags.indexOf(cat) !== -1); });
+    PHOTOS.forEach(function (p, i) { buttons[i].hidden = view.indexOf(p) === -1; });
+    Array.prototype.forEach.call(filterBox.children, function (b) {
+      b.setAttribute("aria-pressed", (b.getAttribute("data-cat") || "") === (cat || "") ? "true" : "false");
+    });
+  }
+  if (used.length) {
+    ["Show All"].concat(used).forEach(function (c, k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = c;
+      b.setAttribute("data-cat", k ? c : "");
+      b.addEventListener("click", function () { applyFilter(k ? c : ""); });
+      filterBox.appendChild(b);
+    });
+    applyFilter("");
+  } else {
+    filterBox.hidden = true;
+  }
 
   // Lightbox (full-size photos)
   function preload(i) {
-    var n = PHOTOS.length;
+    var n = view.length;
     var im = new Image();
-    im.src = "foto/" + PHOTOS[(i + n) % n].file + ".jpg";
+    im.src = "foto/" + view[(i + n) % n].file + ".jpg";
   }
 
   function setText(el, text) {
@@ -64,13 +93,13 @@
   lbInfo.addEventListener("click", function () {
     infoOn = !infoOn;
     try { localStorage.setItem("infoOn", infoOn ? "1" : "0"); } catch (e) {}
-    updateCaption(PHOTOS[current]);
+    updateCaption(view[current]);
   });
 
   function show(i) {
-    var n = PHOTOS.length;
+    var n = view.length;
     current = (i + n) % n;
-    var p = PHOTOS[current];
+    var p = view[current];
     lbImg.src = "foto/" + p.file + ".jpg";
     lbImg.alt = alt(p, current);
     lbCount.textContent = (current + 1) + " / " + n;

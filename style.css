@@ -82,7 +82,12 @@ h2 {
 
 /* Gallery */
 .gallery-section { max-width: 1360px; margin: 0 auto; padding: 64px 24px 24px; }
-.hint { margin: 0 0 32px; text-align: center; color: var(--muted); font-size: 16px; }
+.hint { margin: 0 0 20px; text-align: center; color: var(--muted); font-size: 16px; }
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 0 0 32px; }
+.filters button { border: 0; border-bottom: 2px solid transparent; background: none; padding: 6px 0; font: 500 14px/1.2 var(--body-font); letter-spacing: .04em; color: var(--muted); cursor: pointer; }
+.filters button:hover { color: var(--ink); }
+.filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.gallery button[hidden] { display: none; }
 .gallery { columns: 1; column-gap: 16px; }
 @media (min-width: 560px) { .gallery { columns: 2; } }
 @media (min-width: 900px) { .gallery { columns: 3; } }
