@@ -13,7 +13,8 @@ Basit, tek sayfalık bir fotoğraf sitesi. Sunucu ya da derleme gerektirmez; Git
 
 ## Yeni fotoğraf eklemek
 
-1. Fotoğrafı iki boyutta hazırla: büyük hali (uzun kenarı en fazla yaklaşık 2000 piksel, JPEG) ve önizleme (900 piksel genişlik).
+1. Fotoğrafı iki boyutta hazırla: büyük hali (uzun kenarı en fazla 1600 piksel, panoramalar için 2400; JPEG) ve önizleme (900 piksel genişlik).
+   Büyük hale sağ alta silik "© Sinan İnce" filigranı basılır, iki dosyaya da telif bilgisi (sahip adı, telif notu, e-posta) gömülür.
 2. İkisini de aynı adla (örneğin `75.jpg`) `foto/` ve `foto/thumb/` klasörlerine yükle.
 3. `photos.js` dosyasının başına şu satırı ekle (en yeni fotoğraf en üstte görünür):
 
@@ -21,7 +22,7 @@ Basit, tek sayfalık bir fotoğraf sitesi. Sunucu ya da derleme gerektirmez; Git
 
    `w` ve `h`, önizlemenin piksel boyutudur.
 
-Kolay yol: fotoğrafları bana ver, boyutlandırma ve ekleme işini ben yaparım.
+Kolay yol: fotoğrafları bana ver, boyutlandırma, filigran, telif bilgisi ve ekleme işini ben yaparım.
 
 ## Fotoğraf çıkarmak
 
