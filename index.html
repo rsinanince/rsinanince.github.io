@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinan İnce Photography</title>
+<meta name="description" content="Photographs by Sinan İnce.">
+<meta property="og:title" content="Sinan İnce Photography">
+<meta property="og:description" content="Photographs by Sinan İnce.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" id="top-link">Sinan İnce Photography</a>
+  <nav aria-label="Main">
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <figure class="hero">
+    <img id="hero-img" alt="" fetchpriority="high">
+  </figure>
+
+  <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Gallery</h2>
+    <p class="hint">Click a photograph to see it larger.</p>
+    <div class="gallery" id="gallery-grid"></div>
+    <p class="load-error" id="load-error" hidden>The photographs could not be loaded. Please try again later.</p>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p>These are photographs I have taken. This is a small personal site, and I add new work to it from time to time.</p>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p>For questions or to ask about using a photograph, write to <a href="mailto:rsinanince@gmail.com">rsinanince@gmail.com</a>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© <span id="year"></span> Sinan İnce. All photographs are protected by copyright. Please ask before using them.</p>
+</footer>
+
+<dialog id="lightbox" aria-label="Enlarged photograph">
+  <div class="stage">
+    <img id="lb-img" alt="">
+  </div>
+  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close">Close</button>
+  <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photograph">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next photograph">›</button>
+  <p class="lb-count" id="lb-count" aria-live="polite"></p>
+</dialog>
+
+<script src="photos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
