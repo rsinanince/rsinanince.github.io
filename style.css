@@ -6,8 +6,8 @@
   --placeholder: #eef0f1;
   --accent: #2f5d62;
   --header-h: 64px;
-  --head-font: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
-  --body-font: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --head-font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body-font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -35,26 +35,35 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   border-bottom: 1px solid var(--line);
 }
 .brand {
-  font: 600 22px/1 var(--head-font);
-  letter-spacing: 0.06em; text-transform: uppercase;
+  font: 600 19px/1 var(--head-font);
+  letter-spacing: 0.08em;
   color: var(--ink); text-decoration: none;
 }
+.top-right { display: flex; align-items: center; gap: 22px; }
 .top nav a {
-  margin-left: 28px;
-  font: 500 18px/1 var(--head-font);
-  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-left: 24px;
+  font: 500 14px/1 var(--head-font);
+  letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--muted); text-decoration: none;
 }
+.top nav a:first-child { margin-left: 0; }
 .top nav a:hover { color: var(--ink); }
+.social { display: flex; align-items: center; gap: 14px; padding-left: 22px; border-left: 1px solid var(--line); }
+.social a { display: block; line-height: 0; color: var(--muted); }
+.social a:hover { color: var(--ink); }
+.social svg { display: block; }
+.yt-play { fill: var(--paper); }
 
 @media (max-width: 560px) {
   .top {
     position: static; height: auto;
-    flex-direction: column; gap: 10px;
+    flex-direction: column; gap: 12px;
     padding: 14px 16px 12px;
   }
-  .brand { font-size: 20px; }
-  .top nav a { margin: 0 14px; font-size: 16px; }
+  .brand { font-size: 17px; }
+  .top-right { gap: 16px; }
+  .top nav a { margin-left: 16px; font-size: 13px; }
+  .social { padding-left: 16px; gap: 12px; }
   section { scroll-margin-top: 8px; }
 }
 
@@ -66,8 +75,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 section { scroll-margin-top: var(--header-h); }
 h2 {
   margin: 0 0 8px;
-  font: 600 30px/1.1 var(--head-font);
-  letter-spacing: 0.06em; text-transform: uppercase;
+  font: 600 26px/1.1 var(--head-font);
+  letter-spacing: 0.1em; text-transform: uppercase;
   text-align: center;
 }
 
@@ -110,7 +119,7 @@ dialog#lightbox::backdrop { background: transparent; }
 .stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .lb-btn {
   position: absolute; border: 0; background: transparent; color: #fff;
-  font: 500 17px/1 var(--head-font); letter-spacing: 0.08em; text-transform: uppercase;
+  font: 500 14px/1 var(--head-font); letter-spacing: 0.1em; text-transform: uppercase;
   padding: 14px 18px; cursor: pointer; opacity: 0.85;
 }
 .lb-btn:hover { opacity: 1; }
