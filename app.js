@@ -7,7 +7,6 @@
   var lbCaption = document.getElementById("lb-caption");
   var lbPlace = document.getElementById("lb-place");
   var lbStory = document.getElementById("lb-story");
-  var lbExif = document.getElementById("lb-exif");
   var lbInfo = document.getElementById("lb-info");
   var current = 0;
   var infoOn = true;
@@ -56,9 +55,11 @@
   }
 
   function updateCaption(p) {
-    lbCaption.hidden = !(infoOn && (p.place || p.story || p.exif));
+    lbCaption.hidden = !(infoOn && (p.place || p.story));
     lbInfo.setAttribute("aria-pressed", infoOn ? "true" : "false");
   }
+
+  lbInfo.hidden = !PHOTOS.some(function (p) { return p.place || p.story; });
 
   lbInfo.addEventListener("click", function () {
     infoOn = !infoOn;
@@ -75,7 +76,6 @@
     lbCount.textContent = (current + 1) + " / " + n;
     setText(lbPlace, p.place);
     setText(lbStory, p.story);
-    setText(lbExif, p.exif);
     updateCaption(p);
     preload(current + 1);
     preload(current - 1);
@@ -87,7 +87,7 @@
 
   // Click on the dark area closes; clicking the photo itself does not
   box.addEventListener("click", function (e) {
-    if (e.target === box || e.target.classList.contains("stage")) box.close();
+    if (e.target !== lbImg && !e.target.closest(".lb-btn, .lb-caption")) box.close();
   });
 
   box.addEventListener("keydown", function (e) {
