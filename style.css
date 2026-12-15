@@ -69,7 +69,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
 /* Hero */
 .hero { margin: 0; height: clamp(300px, 64vh, 680px); background: var(--placeholder); }
-.hero img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.hero img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right 45%; }
 
 /* Section headings */
 section { scroll-margin-top: var(--header-h); }
