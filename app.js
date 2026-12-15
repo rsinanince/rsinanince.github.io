@@ -4,7 +4,14 @@
   var box = document.getElementById("lightbox");
   var lbImg = document.getElementById("lb-img");
   var lbCount = document.getElementById("lb-count");
+  var lbCaption = document.getElementById("lb-caption");
+  var lbPlace = document.getElementById("lb-place");
+  var lbStory = document.getElementById("lb-story");
+  var lbExif = document.getElementById("lb-exif");
+  var lbInfo = document.getElementById("lb-info");
   var current = 0;
+  var infoOn = true;
+  try { infoOn = localStorage.getItem("infoOn") !== "0"; } catch (e) {}
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -43,6 +50,22 @@
     im.src = "foto/" + PHOTOS[(i + n) % n].file + ".jpg";
   }
 
+  function setText(el, text) {
+    el.textContent = text || "";
+    el.hidden = !text;
+  }
+
+  function updateCaption(p) {
+    lbCaption.hidden = !(infoOn && (p.place || p.story || p.exif));
+    lbInfo.setAttribute("aria-pressed", infoOn ? "true" : "false");
+  }
+
+  lbInfo.addEventListener("click", function () {
+    infoOn = !infoOn;
+    try { localStorage.setItem("infoOn", infoOn ? "1" : "0"); } catch (e) {}
+    updateCaption(PHOTOS[current]);
+  });
+
   function show(i) {
     var n = PHOTOS.length;
     current = (i + n) % n;
@@ -50,6 +73,10 @@
     lbImg.src = "foto/" + p.file + ".jpg";
     lbImg.alt = alt(p, current);
     lbCount.textContent = (current + 1) + " / " + n;
+    setText(lbPlace, p.place);
+    setText(lbStory, p.story);
+    setText(lbExif, p.exif);
+    updateCaption(p);
     preload(current + 1);
     preload(current - 1);
   }
