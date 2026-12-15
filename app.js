@@ -25,6 +25,18 @@
   // Hero image
   var hero = document.getElementById("hero-img");
   hero.src = "foto/" + HERO + ".jpg";
+  var heroPhoto = PHOTOS.filter(function (p) { return p.file === HERO; })[0];
+  var heroCap = document.getElementById("hero-cap");
+  heroCap.textContent = heroPhoto && heroPhoto.tags ? heroPhoto.tags.join(" · ") : "";
+
+  // Header is transparent over the hero, solid after scrolling past it
+  var topBar = document.getElementById("site-top");
+  function onScroll() {
+    topBar.classList.toggle("solid", window.scrollY > document.querySelector(".hero").offsetHeight - 80);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
 
   // Gallery grid (small previews)
   var buttons = [];
@@ -39,6 +51,8 @@
     img.alt = alt(p, i);
     img.loading = "lazy";
     img.decoding = "async";
+    btn.style.flexGrow = String(Math.round(p.w / p.h * 100));
+    btn.style.flexBasis = "calc(var(--row) * " + (p.w / p.h).toFixed(4) + ")";
     btn.appendChild(img);
     btn.addEventListener("click", function () { show(view.indexOf(p)); box.showModal(); });
     grid.appendChild(btn);

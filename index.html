@@ -16,7 +16,7 @@
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="site-top">
   <a class="brand" href="#top" id="top-link">SİNAN İNCE PHOTOGRAPHY</a>
   <div class="top-right">
     <nav aria-label="Main">
@@ -38,11 +38,13 @@
 <main id="top">
   <figure class="hero">
     <img id="hero-img" alt="" fetchpriority="high">
+    <p class="hero-cap" id="hero-cap"></p>
+    <a class="scroll-cue" href="#gallery" aria-label="Scroll to the gallery"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
   </figure>
 
   <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
     <h2 id="gallery-title">Gallery</h2>
-    <p class="hint">Use the filters below to sort photographs. Click one to see it larger.</p>
+    <p class="hint">Filter by subject, or click a photograph to see it larger.</p>
     <div class="filters" id="filters" role="group" aria-label="Filter photographs by subject"></div>
     <div class="gallery" id="gallery-grid"></div>
     <p class="load-error" id="load-error" hidden>The photographs could not be loaded. Please try again later.</p>
