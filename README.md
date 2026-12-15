@@ -32,3 +32,6 @@ Kolay yol: fotoğrafları bana ver, boyutlandırma, filigran, telif bilgisi ve e
 ## Yazıları değiştirmek
 
 About ve Contact metinleri `index.html` içindedir. Başlık ve e-posta adresi de orada.
+
+## Önbellek (önemli)
+Tarayıcılar dosyaları bir süre saklar; bu yüzden fotoğraf ekleyip çıkardıktan sonra `index.html` içindeki üç `?v=...` numarasını (style.css, photos.js, app.js) değiştirmek gerekir. Böyle yapılırsa ziyaretçiler eski listeyi görmez. (Bunu ben yaparım.)
